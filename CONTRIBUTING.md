@@ -4,6 +4,7 @@ Gracias por contribuir. Este documento define **cómo** se trabaja en el reposit
 cada cambio sea pequeño, revisable y trazable de principio a fin.
 
 > Si es tu primera vez, lee antes la [guía del estudiante](docs/learning/student-guide.md).
+> Si estás en un taller, usa las ramas de la [guía de talleres](docs/learning/talleres.md).
 
 ## Principios
 

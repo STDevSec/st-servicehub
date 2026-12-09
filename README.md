@@ -161,6 +161,7 @@ st-servicehub/
 │   ├── docker/              # Guías Docker comunes (cada servicio tendrá su Dockerfile)
 │   ├── compose/             # Orquestación local
 │   └── jenkins/             # Pipelines de CI
+├── exercises/               # Ejercicios por clase
 ├── scripts/                 # Scripts de apoyo
 ├── .editorconfig  .gitattributes  .gitignore  .env.example
 ├── README.md  CONTRIBUTING.md  SECURITY.md  LICENSE-DECISION.md
@@ -225,7 +226,7 @@ Detalles en la [guía del estudiante](docs/learning/student-guide.md#cómo-cumpl
 10. Verificar la CI.
 11. Integrar los cambios.
 
-Guía completa en [CONTRIBUTING.md](CONTRIBUTING.md).
+Guía completa en [CONTRIBUTING.md](CONTRIBUTING.md). En un taller, usa las ramas de la [guía de talleres](docs/learning/talleres.md).
 
 ## 12. Convenciones de ramas y commits
 
