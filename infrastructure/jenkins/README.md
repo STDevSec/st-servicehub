@@ -1,21 +1,7 @@
 # infrastructure/jenkins
 
-> **Estado:** vacío. No existe todavía ningún pipeline.
+> **Estado:** los `Jenkinsfile` están escritos, pero falta probarlos en un servidor Jenkins.
 
-## Propósito futuro
+Hay uno por componente, en su carpeta. Cada uno ejecuta las pruebas y construye la imagen. Se ejecuta en los Pull Requests y cuando cambia su carpeta.
 
-Pipelines de integración continua (`Jenkinsfile`) para ST ServiceHub.
-
-Principios previstos:
-
-- **Un pipeline por servicio** (y otro para el frontend), que se ejecuta solo cuando cambian archivos de
-  su directorio. Así se respeta el despliegue independiente aunque el código esté en un monorepo
-  ([ADR-0001](../../docs/decisions/ADR-0001-monorepo.md)).
-- Etapas mínimas: compilar → pruebas → análisis/dependencias → construir imagen Docker.
-- Ejecución en cada Pull Request; el resultado se reporta a GitHub como verificación requerida.
-- Credenciales gestionadas con *Jenkins Credentials*, nunca en el `Jenkinsfile`.
-
-## Pendiente
-
-- Servidor Jenkins disponible y su integración con GitHub.
-- Ubicación final de los `Jenkinsfile` (este directorio o la raíz de cada servicio).
+El agente necesita Docker, JDK 25, Node.js 24 y el plugin JUnit. Las credenciales van en *Jenkins Credentials*, nunca en el archivo.

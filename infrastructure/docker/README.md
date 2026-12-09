@@ -1,19 +1,8 @@
 # infrastructure/docker
 
-> **Estado:** vacío. No existe todavía ningún Dockerfile.
+Cada componente tiene su propio `Dockerfile` en su carpeta. Convenciones:
 
-## Propósito futuro
-
-Guías y recursos Docker **comunes** a varios servicios, por ejemplo:
-
-- Convenciones para escribir los Dockerfiles (imagen base, usuario no root, *multi-stage build*,
-  `HEALTHCHECK`).
-- Archivo `.dockerignore` de referencia.
-
-Cada servicio tendrá **su propio `Dockerfile` dentro de su directorio** (`services/<servicio>/Dockerfile`,
-`frontend/angular-app/Dockerfile`) para mantener su despliegue independiente.
-
-## Pendiente
-
-- Versiones de imágenes base (dependen de las versiones de Java y Node.js que se confirmen).
-- Registro de imágenes, si se necesita.
+- Dos etapas: una compila y la otra solo ejecuta.
+- El programa no corre como `root`.
+- Versiones explícitas en las imágenes base, nunca `latest`.
+- Un `.dockerignore` evita copiar `.env` y archivos compilados.

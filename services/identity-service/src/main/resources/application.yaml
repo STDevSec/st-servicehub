@@ -1,0 +1,19 @@
+server:
+  port: ${IDENTITY_SERVICE_PORT:8081}
+  shutdown: graceful
+
+spring:
+  application:
+    name: identity-service
+  datasource:
+    url: ${IDENTITY_DB_URL}
+    username: ${IDENTITY_DB_USER}
+    password: ${IDENTITY_DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # Flyway crea las tablas; Hibernate solo comprueba
+
+app:
+  token-ttl: ${AUTH_TOKEN_TTL_MINUTES:60}m
+  demo-password: ${DEMO_PASSWORD:}

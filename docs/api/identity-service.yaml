@@ -1,0 +1,57 @@
+openapi: 3.1.0
+info:
+  title: Identity Service
+  version: 1.0.0
+  description: Los errores 400, 404, 409, 422 y 503 usan Problem Details (RFC 9457). Los 401 y 403 por token o rol no llevan cuerpo.
+servers:
+  - url: http://localhost:8081
+security:
+  - token: []
+paths:
+  /api/v1/auth/login:
+    post:
+      summary: Iniciar sesión
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json: { schema: { $ref: '#/components/schemas/LoginRequest' } }
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json: { schema: { $ref: '#/components/schemas/LoginResponse' } }
+        '400': { description: Hay campos inválidos }
+        '401': { description: Correo o contraseña incorrectos }
+  /.well-known/jwks.json:
+    get:
+      summary: Llave pública para comprobar tokens
+      security: []
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json: { schema: { $ref: '#/components/schemas/KeySet' } }
+components:
+  securitySchemes:
+    token: { type: http, scheme: bearer, bearerFormat: JWT }
+  schemas:
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email, maxLength: 255 }
+        password: { type: string, maxLength: 72 }
+    LoginResponse:
+      type: object
+      properties:
+        accessToken: { type: string }
+        expiresAt: { type: string, format: date-time }
+        userId: { type: integer, format: int64 }
+        name: { type: string }
+        role: { type: string, enum: [ADMIN, AGENT, CUSTOMER] }
+        clientId: { type: [integer, 'null'], format: int64 }
+    KeySet:
+      type: object
+      properties:
+        keys: { type: array, items: { type: object } }

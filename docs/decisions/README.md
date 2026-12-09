@@ -25,6 +25,7 @@ generaciones del curso) entienda **por qué** el sistema es como es.
 | ADR | Título | Estado |
 |-----|--------|--------|
 | [ADR-0001](ADR-0001-monorepo.md) | Utilizar un monorepositorio académico | Aceptado |
+| [ADR-0002](ADR-0002-stack-de-referencia.md) | Tecnologías de la implementación de referencia | Propuesto |
 
 ## Plantilla
 

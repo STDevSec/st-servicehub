@@ -1,25 +1,12 @@
 # infrastructure/compose
 
-> **Estado:** vacío. No existe todavía un archivo Docker Compose porque no hay aplicaciones que ejecutar.
+El archivo [`compose.yaml`](../../compose.yaml) está en la raíz para que baste con `docker compose up -d --build`.
 
-## Propósito futuro
-
-Levantar **en local** el conjunto de ST ServiceHub con un solo comando:
-
-- Una base de datos por servicio (respetando la propiedad de datos).
-- Los servicios implementados.
-- El frontend.
-- Herramientas de apoyo opcionales (p. ej. un servidor SMTP de pruebas si existe Notification Service).
-
-Docker Compose es una herramienta de **desarrollo local**; no representa el despliegue en producción.
+Aquí vive `postgres/init.sh`, que crea una base y un usuario por servicio la **primera** vez que arranca PostgreSQL.
 
 ## Reglas
 
-- Las credenciales se leen de variables de entorno (`.env`), nunca se escriben en el archivo Compose.
-- Solo se añaden servicios que existan y funcionen.
-- Las personalizaciones locales van en `docker-compose.override.yml` (ignorado por Git).
-
-## Pendiente
-
-- Motor de base de datos.
-- Puertos definitivos (ver propuesta en `.env.example`).
+- Las credenciales se leen de `.env`, nunca se escriben en el archivo Compose.
+- Los puertos solo se abren en `127.0.0.1`.
+- Es para desarrollo local; no representa producción.
+- Las personalizaciones van en `compose.override.yaml`, que Git ignora.

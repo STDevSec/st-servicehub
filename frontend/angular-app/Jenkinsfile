@@ -1,0 +1,15 @@
+// Necesita un agente con Docker y Node.js 24.
+pipeline {
+    agent any
+    options { timeout(time: 20, unit: 'MINUTES') }
+    stages {
+        stage('Pruebas') {
+            when { anyOf { changeset 'frontend/angular-app/**'; changeRequest() } }
+            steps { dir('frontend/angular-app') { sh 'npm ci && npm test -- --watch=false' } }
+        }
+        stage('Imagen') {
+            when { anyOf { changeset 'frontend/angular-app/**'; changeRequest() } }
+            steps { sh "docker build -t st-servicehub/web:${env.GIT_COMMIT} frontend/angular-app" }
+        }
+    }
+}
