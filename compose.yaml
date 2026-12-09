@@ -1,0 +1,75 @@
+# Solo para desarrollo local. Primero ejecuta scripts/setup.sh (o setup.ps1).
+name: st-servicehub
+
+x-service: &service
+  restart: unless-stopped
+  mem_limit: 512m
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:18.7-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Ejecuta scripts/setup.sh}
+      IDENTITY_DB_PASSWORD: ${IDENTITY_DB_PASSWORD:?}
+      CLIENT_DB_PASSWORD: ${CLIENT_DB_PASSWORD:?}
+      TICKET_DB_PASSWORD: ${TICKET_DB_PASSWORD:?}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./infrastructure/compose/postgres/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+    healthcheck:
+      # Por TCP: durante la preparación inicial, PostgreSQL solo acepta conexiones internas.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 3s
+      retries: 20
+
+  identity-service:
+    <<: *service
+    build: services/identity-service
+    environment:
+      SPRING_PROFILES_ACTIVE: demo
+      IDENTITY_DB_URL: jdbc:postgresql://postgres:5432/identity
+      IDENTITY_DB_USER: identity
+      IDENTITY_DB_PASSWORD: ${IDENTITY_DB_PASSWORD:?}
+      AUTH_TOKEN_TTL_MINUTES: ${AUTH_TOKEN_TTL_MINUTES:-60}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?}
+    ports:
+      - "127.0.0.1:8081:8081"
+
+  client-service:
+    <<: *service
+    build: services/client-service
+    environment:
+      SPRING_PROFILES_ACTIVE: demo
+      CLIENT_DB_URL: jdbc:postgresql://postgres:5432/client
+      CLIENT_DB_USER: client
+      CLIENT_DB_PASSWORD: ${CLIENT_DB_PASSWORD:?}
+      IDENTITY_JWKS_URL: http://identity-service:8081/.well-known/jwks.json
+    ports:
+      - "127.0.0.1:8082:8082"
+
+  ticket-service:
+    <<: *service
+    build: services/ticket-service
+    environment:
+      TICKET_DB_URL: jdbc:postgresql://postgres:5432/ticket
+      TICKET_DB_USER: ticket
+      TICKET_DB_PASSWORD: ${TICKET_DB_PASSWORD:?}
+      IDENTITY_JWKS_URL: http://identity-service:8081/.well-known/jwks.json
+      CLIENT_SERVICE_URL: http://client-service:8082
+    ports:
+      - "127.0.0.1:8083:8083"
+
+  web:
+    build: frontend/angular-app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${WEB_PORT:-4200}:8080"
+
+volumes:
+  postgres-data:

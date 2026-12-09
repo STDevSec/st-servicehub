@@ -1,0 +1,31 @@
+server:
+  port: ${TICKET_SERVICE_PORT:8083}
+  shutdown: graceful
+
+spring:
+  application:
+    name: ticket-service
+  datasource:
+    url: ${TICKET_DB_URL}
+    username: ${TICKET_DB_USER}
+    password: ${TICKET_DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate # Flyway crea las tablas; Hibernate solo comprueba
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${IDENTITY_JWKS_URL:http://localhost:8081/.well-known/jwks.json}
+          issuer-uri: st-servicehub
+          audiences: st-servicehub-api
+          authorities-claim-name: role
+          authority-prefix: ROLE_
+  http:
+    clients:
+      connect-timeout: 2s
+      read-timeout: 3s
+
+app:
+  client-service-url: ${CLIENT_SERVICE_URL:http://localhost:8082}

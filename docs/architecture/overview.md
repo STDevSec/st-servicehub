@@ -1,6 +1,6 @@
 # Visión general de la arquitectura
 
-> **Estado:** diseño planificado. Ningún componente está implementado todavía.
+> **Estado:** implementados Identity, Client, Ticket y la aplicación Angular. Project y Notification son opcionales.
 
 ## 1. Arquitectura de microservicios
 
@@ -74,8 +74,8 @@ Las responsabilidades detalladas, lo que cada servicio **no** debe hacer y sus d
 - Cada API se describe con **OpenAPI** antes o junto con su implementación (*contract-first* recomendado).
 - Las llamadas entre servicios deben ser pocas, explícitas y documentadas. Si un servicio necesita un
   dato de otro, lo pide por API o guarda una referencia (p. ej. `clientId`), nunca lee su tabla.
-- Los errores siguen un formato común (por definir; se recomienda *Problem Details*, RFC 9457).
-- **API Gateway:** no forma parte del diseño inicial. El frontend llama directamente a cada servicio.
+- Los errores siguen *Problem Details* (RFC 9457).
+- **API Gateway:** no hay. El nginx que entrega la pantalla dirige cada petición a su servicio.
   Si en el futuro se necesita un punto de entrada único (CORS, enrutamiento, autenticación centralizada),
   se justificará mediante un ADR.
 - La comunicación asíncrona (mensajería) queda fuera del alcance inicial.
@@ -90,8 +90,7 @@ Las responsabilidades detalladas, lo que cada servicio **no** debe hacer y sus d
 
 ## 6. Seguridad
 
-- **Identity Service** autentica a los usuarios y emite un token (mecanismo concreto pendiente de
-  decisión, p. ej. JWT firmado).
+- **Identity Service** autentica a los usuarios y emite un JWT firmado.
 - El frontend envía ese token en cada petición (`Authorization: Bearer ...`).
 - **Cada servicio valida el token y aplica su propia autorización** (roles y propiedad de recursos).
   No existe la "red de confianza": un servicio no asume que una petición es legítima por venir de dentro.
@@ -108,14 +107,6 @@ Las responsabilidades detalladas, lo que cada servicio **no** debe hacer y sus d
 - Docker Compose se usará solo para levantar el conjunto en local
   ([`infrastructure/compose`](../../infrastructure/compose/README.md)).
 
-## Decisiones pendientes
+## Decisiones
 
-Análisis completo con alternativas y recomendaciones en
-[technical-decisions-pending.md](technical-decisions-pending.md).
-
-
-- Versiones de Java, Spring Boot, Angular y Node.js.
-- Motor de base de datos relacional.
-- Mecanismo de autenticación/token.
-- Formato estándar de errores.
-- Necesidad de API Gateway.
+Ver [ADR-0002](../decisions/ADR-0002-stack-de-referencia.md).

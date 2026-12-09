@@ -1,0 +1,16 @@
+// Necesita un agente con Docker, JDK 25 y el plugin JUnit.
+pipeline {
+    agent any
+    options { timeout(time: 20, unit: 'MINUTES') }
+    stages {
+        stage('Pruebas') {
+            when { anyOf { changeset 'services/identity-service/**'; changeRequest() } }
+            steps { dir('services/identity-service') { sh './mvnw -B verify' } }
+            post { always { junit 'services/identity-service/target/surefire-reports/*.xml' } }
+        }
+        stage('Imagen') {
+            when { anyOf { changeset 'services/identity-service/**'; changeRequest() } }
+            steps { sh "docker build -t st-servicehub/identity-service:${env.GIT_COMMIT} services/identity-service" }
+        }
+    }
+}

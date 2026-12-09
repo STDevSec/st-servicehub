@@ -104,3 +104,4 @@ secrets/
 # Docker
 # ---------------------------------------------------------------
 docker-compose.override.yml
+compose.override.yaml

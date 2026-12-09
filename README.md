@@ -5,10 +5,36 @@
 
 **Construir. Entender. Defender.**
 
-> [!IMPORTANT]
-> **Estado: bootstrap.** El repositorio solo contiene la estructura y la documentación inicial.
-> **Ningún servicio ni el frontend están implementados todavía.** Todo lo que se describe aquí como
-> arquitectura es el diseño **planificado**.
+> [!NOTE]
+> **`main` es la referencia:** el proyecto funcionando. Para practicar desde cero, usa la rama `base` o la de
+> tu taller ([guía de talleres](docs/learning/talleres.md)).
+
+## Inicio rápido
+
+Solo necesitas Git y Docker con Compose. La primera vez tarda varios minutos.
+
+```bash
+git clone https://github.com/STDevSec/st-servicehub.git
+cd st-servicehub
+./scripts/setup.sh              # Windows: ./scripts/setup.ps1
+docker compose up -d --build
+```
+
+Abre <http://localhost:4200>. La contraseña de todas las personas de prueba es `DEMO_PASSWORD`, en tu archivo `.env`.
+
+| Correo | Quién es |
+|---|---|
+| `lupita@example.com` | Cliente: crea tickets y solo ve los suyos |
+| `sol@example.com` | Cliente de otra empresa: no ve los de Lupita |
+| `soporte@example.com` | Soporte: atiende tickets y administra clientes |
+| `admin@example.com` | Administración: hoy puede lo mismo que soporte |
+
+```bash
+./scripts/smoke-test.sh                                          # recorrido completo (necesita curl y jq)
+(cd services/ticket-service && ./mvnw test)                      # necesita JDK 25 y Docker
+(cd frontend/angular-app && npm ci && npm test -- --watch=false) # necesita Node.js 24
+docker compose down                                              # apagar sin borrar datos
+```
 
 ---
 
@@ -18,7 +44,7 @@
 2. [Relación con STDevSec Academy](#2-relación-con-stdevsec-academy)
 3. [Objetivos educativos](#3-objetivos-educativos)
 4. [Problema de negocio](#4-problema-de-negocio)
-5. [Stack previsto](#5-stack-previsto)
+5. [Stack](#5-stack)
 6. [Arquitectura general](#6-arquitectura-general)
 7. [Microservicios](#7-microservicios)
 8. [Estructura del repositorio](#8-estructura-del-repositorio)
@@ -79,16 +105,13 @@ responsable visible. Esto provoca:
 ST ServiceHub centraliza esas solicitudes en tickets con un ciclo de vida definido, responsables
 asignados y control de acceso por roles.
 
-## 5. Stack previsto
+## 5. Stack
 
-> Las versiones exactas **están pendientes de confirmación** (ver [Decisiones pendientes](#decisiones-pendientes)).
-> No se instalarán dependencias ni se fijarán versiones sin verificar compatibilidad.
-
-| Área      | Tecnologías previstas |
+| Área      | Tecnologías |
 |-----------|-----------------------|
-| Backend   | Java LTS, Spring Boot, Spring Web, Spring Data JPA, Spring Security, Bean Validation, OpenAPI, Maven |
-| Datos     | Base de datos relacional (motor por confirmar), una por servicio |
-| Frontend  | Angular, TypeScript, Angular Router, HttpClient, Reactive Forms |
+| Backend   | Java 25, Spring Boot 4.2, Spring Web, Spring Data JPA, Spring Security, Bean Validation, OpenAPI, Maven |
+| Datos     | PostgreSQL 18 y Flyway, una base por servicio |
+| Frontend  | Angular 22, TypeScript, Angular Router, HttpClient, Reactive Forms |
 | DevOps    | Git, GitHub, Docker, Docker Compose, Jenkins |
 | Método    | Spec-Driven Development, Vertical Slices, Clean Code, SOLID, PR + Code Review, CI, IA con revisión humana |
 
@@ -99,11 +122,11 @@ ningún servicio accede a la base de datos de otro.
 
 ```mermaid
 flowchart LR
-    user([Usuario]) --> web[Angular App<br/>planificado]
+    user([Usuario]) --> web[Angular App]
 
-    web -->|REST + token| identity[Identity Service<br/>planificado]
-    web -->|REST + token| client[Client Service<br/>planificado]
-    web -->|REST + token| ticket[Ticket Service<br/>planificado]
+    web -->|REST + token| identity[Identity Service]
+    web -->|REST + token| client[Client Service]
+    web -->|REST + token| ticket[Ticket Service]
     web -.->|REST + token| project[Project Service<br/>opcional]
 
     ticket -->|REST| client
@@ -130,12 +153,12 @@ Más detalle en:
 
 | Servicio | Carácter | Responsabilidad | Estado |
 |----------|----------|-----------------|--------|
-| `identity-service` | Obligatorio | Identidad, autenticación, roles y permisos | Planificado |
-| `client-service` | Obligatorio | Gestión de clientes | Planificado |
-| `ticket-service` | Obligatorio | Tickets, estados, prioridades, asignaciones y comentarios | Planificado |
+| `identity-service` | Obligatorio | Identidad, autenticación, roles y permisos | Funciona |
+| `client-service` | Obligatorio | Gestión de clientes | Funciona |
+| `ticket-service` | Obligatorio | Tickets, estados, prioridades, asignaciones y comentarios | Funciona |
 | `project-service` | Opcional | Gestión de proyectos | Planificado (sujeto a número de estudiantes) |
 | `notification-service` | Opcional | Notificaciones | Planificado (sujeto a número de estudiantes) |
-| `angular-app` | Obligatorio | Interfaz web | Planificado |
+| `angular-app` | Obligatorio | Interfaz web | Funciona |
 
 ## 8. Estructura del repositorio
 
@@ -150,11 +173,11 @@ st-servicehub/
 │   ├── audits/              # Auditorías del repositorio
 │   └── learning/            # Guía del estudiante y política de IA
 ├── frontend/
-│   └── angular-app/         # Aplicación Angular (por crear)
+│   └── angular-app/         # Aplicación Angular
 ├── services/
-│   ├── identity-service/    # (por crear)
-│   ├── client-service/      # (por crear)
-│   ├── ticket-service/      # (por crear)
+│   ├── identity-service/    # Identidad y tokens
+│   ├── client-service/      # Clientes
+│   ├── ticket-service/      # Tickets
 │   ├── project-service/     # Opcional (por crear)
 │   └── notification-service/# Opcional (por crear)
 ├── infrastructure/
@@ -174,13 +197,12 @@ Los directorios vacíos contienen un archivo `.gitkeep` únicamente para que Git
 **Conocimientos:** Java y programación orientada a objetos, fundamentos de HTTP/REST, SQL básico,
 TypeScript básico y Git básico.
 
-**Herramientas** (las versiones se confirmarán durante la semana 1; ver
-[decisiones técnicas pendientes](docs/architecture/technical-decisions-pending.md)):
+**Herramientas** para programar:
 
 - Git y una cuenta de GitHub con acceso al repositorio.
-- JDK LTS.
+- JDK 25.
 - Maven (o el Maven Wrapper que incluirá cada servicio).
-- Node.js LTS y npm.
+- Node.js 24 y npm.
 - Angular CLI.
 - Docker y Docker Compose.
 - Un IDE (IntelliJ IDEA, VS Code u otro) que respete `.editorconfig`.
@@ -252,30 +274,16 @@ docs(architecture): describe service boundaries
 
 | Componente | Estado |
 |------------|--------|
-| Estructura del repositorio | ✅ Creada |
-| Documentación de arquitectura, ADR, plantillas y guías | ✅ Creada |
-| Plantillas de Issues y Pull Requests | ✅ Creadas |
-| Protección de la rama `main` | ✅ Aplicada (PR + 1 aprobación; sin checks de CI todavía) |
-| Identity / Client / Ticket Service | ⏳ Planificado, sin código |
-| Project / Notification Service | ⏳ Opcional, sin código |
-| Angular App | ⏳ Planificado, sin código |
-| Contratos OpenAPI | ⏳ Pendiente |
-| Docker / Docker Compose | ⏳ Pendiente |
-| Pipeline Jenkins | ⏳ Pendiente |
+| Identity, Client y Ticket Service | ✅ Funcionan, con pruebas |
+| Angular App | ✅ Funciona, con pruebas |
+| Contratos OpenAPI | ✅ En [`docs/api`](docs/api/README.md) |
+| Docker Compose | ✅ Todo el sistema en local |
+| Jenkins | ⏳ `Jenkinsfile` escritos; falta probarlos en un servidor |
+| Project / Notification Service | ⏳ Opcionales, sin código |
 
-### Decisiones pendientes
+Las tecnologías y sus límites conocidos están en [ADR-0002](docs/decisions/ADR-0002-stack-de-referencia.md).
 
-Las decisiones técnicas (versiones de Java, Spring Boot, Angular y Node.js, motor de base de datos,
-autenticación, autorización, contratos, versionado de APIs, pruebas y CI/CD) se analizan, con
-alternativas y recomendación, en
-[technical-decisions-pending.md](docs/architecture/technical-decisions-pending.md).
-
-Otras decisiones organizativas pendientes:
-
-- Responsables reales en `CODEOWNERS`.
-- Licencia del repositorio (ver [LICENSE-DECISION.md](LICENSE-DECISION.md)).
-
-La última auditoría del repositorio está en [docs/audits/bootstrap-audit.md](docs/audits/bootstrap-audit.md).
+Faltan los responsables en `CODEOWNERS` y la licencia ([LICENSE-DECISION.md](LICENSE-DECISION.md)).
 
 ## 14. Roadmap
 

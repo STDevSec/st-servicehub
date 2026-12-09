@@ -1,9 +1,7 @@
 # Decisiones técnicas pendientes
 
-> **Estado general:** ninguna de estas decisiones está tomada. Este documento **no fija versiones**:
-> recoge alternativas y una recomendación orientativa para que STDevSec Academy decida durante la
-> **semana 1**. Cada decisión aceptada se registrará como ADR en [`docs/decisions`](../decisions/README.md)
-> y se actualizará aquí su estado.
+> **Estado general:** resueltas en [ADR-0002](../decisions/ADR-0002-stack-de-referencia.md). Este documento conserva el análisis de
+> alternativas que llevó a esas decisiones.
 
 **Criterios usados en las recomendaciones:**
 
@@ -23,20 +21,20 @@
 
 | ID | Decisión | Recomendación orientativa | Estado |
 |----|----------|---------------------------|--------|
-| D1 | Versión de Java | La LTS más reciente soportada por la versión de Spring Boot elegida | Pendiente |
-| D2 | Versión de Spring Boot | Última versión GA con soporte OSS vigente hasta el final del curso | Pendiente |
-| D3 | Versión de Angular | Última versión mayor estable con soporte activo | Pendiente |
-| D4 | Versión de Node.js | La LTS activa compatible con la versión de Angular elegida | Pendiente |
-| D5 | Motor de base de datos | PostgreSQL, una base de datos por servicio | Pendiente |
-| D6 | Gestor de dependencias | Maven + Maven Wrapper; npm en el frontend | Pendiente (previsto en el stack) |
-| D7 | Autenticación | JWT firmado con clave asimétrica emitido por Identity Service | Pendiente |
-| D8 | Autorización | RBAC con roles en el token + comprobación de propiedad en cada servicio | Pendiente |
-| D9 | Estructura de contratos OpenAPI | Un YAML por servicio en `docs/api/`, revisado en PR | Pendiente |
-| D10 | Versionado de APIs | Prefijo `/api/v1` y reglas de compatibilidad | Pendiente |
-| D11 | Estrategia de pruebas | Pirámide: unitarias + *slice tests* + integración selectiva | Pendiente |
-| D12 | Estrategia de CI/CD | Jenkins con pipeline por servicio; despliegue de demo con Docker Compose | Pendiente |
-| D13 | API Gateway | No incorporar inicialmente | Pendiente |
-| D14 | Formato de errores | *Problem Details* (RFC 9457) | Pendiente |
+| D1 | Versión de Java | La LTS más reciente soportada por la versión de Spring Boot elegida | Resuelta en ADR-0002 |
+| D2 | Versión de Spring Boot | Última versión GA con soporte OSS vigente hasta el final del curso | Resuelta en ADR-0002 |
+| D3 | Versión de Angular | Última versión mayor estable con soporte activo | Resuelta en ADR-0002 |
+| D4 | Versión de Node.js | La LTS activa compatible con la versión de Angular elegida | Resuelta en ADR-0002 |
+| D5 | Motor de base de datos | PostgreSQL, una base de datos por servicio | Resuelta en ADR-0002 |
+| D6 | Gestor de dependencias | Maven + Maven Wrapper; npm en el frontend | Resuelta en ADR-0002 |
+| D7 | Autenticación | JWT firmado con clave asimétrica emitido por Identity Service | Resuelta en ADR-0002 |
+| D8 | Autorización | RBAC con roles en el token + comprobación de propiedad en cada servicio | Resuelta en ADR-0002 |
+| D9 | Estructura de contratos OpenAPI | Un YAML por servicio en `docs/api/`, revisado en PR | Resuelta en ADR-0002 |
+| D10 | Versionado de APIs | Prefijo `/api/v1` y reglas de compatibilidad | Resuelta en ADR-0002 |
+| D11 | Estrategia de pruebas | Pirámide: unitarias + *slice tests* + integración selectiva | Resuelta en ADR-0002 |
+| D12 | Estrategia de CI/CD | Jenkins con pipeline por servicio; despliegue de demo con Docker Compose | Resuelta en ADR-0002 |
+| D13 | API Gateway | No incorporar inicialmente | Resuelta en ADR-0002 |
+| D14 | Formato de errores | *Problem Details* (RFC 9457) | Resuelta en ADR-0002 |
 
 ---
 
@@ -54,7 +52,7 @@
   versión para todos los servicios**.
 - **Riesgos:** versiones distintas entre estudiantes generan errores de compilación difíciles de
   diagnosticar. Mitigación: fijarla en el `pom.xml` (`maven.compiler.release`) y en el Dockerfile.
-- **Estado:** Pendiente.
+- **Estado:** Resuelta en ADR-0002.
 
 ## D2. Versión de Spring Boot
 
@@ -71,7 +69,7 @@
   Spring Initializr. Fijar la versión exacta (*patch*) en todos los servicios.
 - **Riesgos:** código sugerido por IA para otra versión mayor. Mitigación: indicar la versión en la spec
   y en el README de cada servicio, y verificar con pruebas.
-- **Estado:** Pendiente.
+- **Estado:** Resuelta en ADR-0002.
 
 ## D3. Versión de Angular
 
@@ -86,7 +84,7 @@
   por defecto de esa versión (componentes *standalone*, Reactive Forms, HttpClient, Router).
 - **Riesgos:** mezclar estilos (NgModules frente a *standalone*) por copiar ejemplos antiguos.
   Mitigación: guía de estilo breve en el README del frontend.
-- **Estado:** Pendiente.
+- **Estado:** Resuelta en ADR-0002.
 
 ## D4. Versión de Node.js
 
@@ -97,7 +95,7 @@
 - **Recomendación:** la **LTS activa incluida en el rango soportado por la versión de Angular** (D3).
   Documentarla en un archivo `.nvmrc` y en `package.json` (`engines`) cuando se cree el frontend.
 - **Riesgos:** estudiantes con Node.js del sistema muy antiguo o versión *Current* no LTS.
-- **Estado:** Pendiente.
+- **Estado:** Resuelta en ADR-0002.
 
 ## D5. Motor de base de datos
 
@@ -115,7 +113,7 @@
   (ver [`.env.example`](../../.env.example)) y revisión en PR.
 - **Decisión relacionada:** migraciones de esquema (Flyway o Liquibase) frente a `ddl-auto`. Se
   recomienda Flyway desde el inicio para que los cambios de esquema sean revisables.
-- **Estado:** Pendiente.
+- **Estado:** Resuelta en ADR-0002.
 
 ## D6. Gestor de dependencias
 
@@ -127,7 +125,7 @@
   ([ADR-0001](../decisions/ADR-0001-monorepo.md)); **npm** con `package-lock.json` versionado.
 - **Riesgos:** cada servicio declara versiones distintas de las mismas librerías. Mitigación: usar el
   BOM de Spring Boot y no fijar versiones que ya gestiona.
-- **Estado:** Pendiente (previsto en el stack, sin ADR).
+- **Estado:** Resuelta en ADR-0002.
 
 ## D7. Autenticación
 
@@ -153,7 +151,7 @@
   se ajustará según la decisión.
 - **Riesgos:** almacenar el token en `localStorage` lo expone a XSS; claves en el repositorio.
   Mitigación: documentar el almacenamiento elegido en la spec y gestionar claves por variables de entorno.
-- **Estado:** Pendiente.
+- **Estado:** Resuelta en ADR-0002.
 
 ## D8. Autorización
 
@@ -169,7 +167,7 @@
   nivel de método de Spring Security y probar los casos 401/403 en cada slice.
 - **Riesgos:** confiar en identificadores enviados por el cliente (IDOR). Mitigación: derivar la
   identidad siempre del token validado.
-- **Estado:** Pendiente.
+- **Estado:** Resuelta en ADR-0002.
 
 ## D9. Estructura de contratos OpenAPI
 
@@ -186,7 +184,7 @@
   Sin generación de código a partir del YAML (añade complejidad).
 - **Riesgos:** divergencia entre YAML y código. Mitigación: incluir la comparación en la checklist de PR
   y, si el tiempo lo permite, un *lint* del YAML en CI.
-- **Estado:** Pendiente.
+- **Estado:** Resuelta en ADR-0002.
 
 ## D10. Versionado de APIs
 
@@ -200,7 +198,7 @@
   permiten cambios compatibles; un cambio incompatible requiere ADR. Si se acepta, actualizar las
   convenciones de [`docs/api/README.md`](../api/README.md) (hoy indican `/api/<recurso>`).
 - **Riesgos:** ninguno relevante si se decide antes del primer endpoint.
-- **Estado:** Pendiente.
+- **Estado:** Resuelta en ADR-0002.
 
 ## D11. Estrategia de pruebas
 
@@ -219,7 +217,7 @@
   - *End-to-end*: opcional, solo para el flujo principal en la semana 4.
 - **Riesgos:** pruebas que no verifican nada (sobre todo si las genera la IA). Mitigación: la revisión
   de PR comprueba la relación prueba ↔ criterio de aceptación.
-- **Estado:** Pendiente.
+- **Estado:** Resuelta en ADR-0002.
 
 ## D12. Estrategia de CI/CD
 
@@ -235,7 +233,7 @@
   (CD):** solo un entorno de demostración con Docker Compose en la semana 4; sin Kubernetes.
 - **Riesgos:** que el servidor Jenkins no esté listo en la semana 3. Mitigación: decidir en la semana 1
   quién lo aprovisiona y, como plan B documentado en un ADR, GitHub Actions con las mismas etapas.
-- **Estado:** Pendiente.
+- **Estado:** Resuelta en ADR-0002.
 
 ## D13. API Gateway
 
@@ -249,7 +247,7 @@
 - **Recomendación:** **sin gateway** al inicio. Valorar (c) en la semana 4 para el despliegue de demo,
   mediante ADR.
 - **Riesgos:** configuración de CORS demasiado permisiva (`*`). Mitigación: orígenes explícitos.
-- **Estado:** Pendiente.
+- **Estado:** Resuelta en ADR-0002.
 
 ## D14. Formato de errores
 
@@ -261,4 +259,4 @@
 - **Recomendación:** **Problem Details**, con una extensión común para errores de validación por campo,
   sin trazas ni detalles internos.
 - **Riesgos:** filtrar información interna en los mensajes. Mitigación: revisión de seguridad en PR.
-- **Estado:** Pendiente.
+- **Estado:** Resuelta en ADR-0002.

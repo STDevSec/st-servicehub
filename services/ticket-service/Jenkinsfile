@@ -1,0 +1,16 @@
+// Necesita un agente con Docker, JDK 25 y el plugin JUnit.
+pipeline {
+    agent any
+    options { timeout(time: 20, unit: 'MINUTES') }
+    stages {
+        stage('Pruebas') {
+            when { anyOf { changeset 'services/ticket-service/**'; changeRequest() } }
+            steps { dir('services/ticket-service') { sh './mvnw -B verify' } }
+            post { always { junit 'services/ticket-service/target/surefire-reports/*.xml' } }
+        }
+        stage('Imagen') {
+            when { anyOf { changeset 'services/ticket-service/**'; changeRequest() } }
+            steps { sh "docker build -t st-servicehub/ticket-service:${env.GIT_COMMIT} services/ticket-service" }
+        }
+    }
+}
